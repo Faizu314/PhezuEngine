@@ -4,7 +4,7 @@
 #pragma once
 
 #include <string>
-#include "Command.hpp"
+#include "EditorCore.hpp"
 
 namespace Phezu::Editor {
 

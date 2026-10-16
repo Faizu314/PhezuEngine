@@ -3,7 +3,7 @@
 
 #pragma once
 
-#if _WIN32
+#if PZ_PLATFORM_WINDOWS
 #include <windows.h>
 #endif
 

@@ -64,30 +64,15 @@ namespace Phezu::Editor {
         std::vector<std::string> tokens;
         TokenizeInput(input, commandType, tokens);
 
-        if (commandType == "exit" && tokens.empty()) {
-            commandObj.Type = CommandType::Exit;
-            return;
+        commandObj.CommandType = new char[commandType.size() + 1];
+        std::memcpy(commandObj.CommandType, commandType.data(), commandType.size());
+        commandObj.CommandType[commandType.size()] = '\0';
+
+        for (size_t i = 0; i < tokens.size(); i++) {
+            std::filesystem::path path(tokens[i]);
+            commandObj.Arguments[i] = new char[tokens[i].size() + 1];
+            std::memcpy(commandObj.Arguments[i], tokens[i].data(), tokens[i].size());
+            commandObj.Arguments[i][tokens[i].size()] = '\0';
         }
-        if (tokens.size() == 1) {
-            if (commandType == "build") {
-                commandObj.Type = CommandType::Build;
-            }
-            else if (commandType == "open") {
-                commandObj.Type = CommandType::Open;
-            }
-            else {
-                commandObj.Type = CommandType::Invalid;
-                return;
-            }
-
-            std::filesystem::path path(tokens[0]);
-            commandObj.Arguments[0] = new char[tokens[0].size() + 1];
-            std::memcpy(commandObj.Arguments[0], tokens[0].data(), tokens[0].size());
-            commandObj.Arguments[0][tokens[0].size()] = '\0';
-
-            return;
-        }
-
-        commandObj.Type = CommandType::Invalid;
     }
 }
