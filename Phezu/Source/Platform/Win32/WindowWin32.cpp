@@ -11,7 +11,7 @@ namespace Phezu {
         m_WindowPtr = CreateWindowEx(
             0,
             winClassName,
-            "Phezu Runtime",
+            args.Name.c_str(),
             WS_OVERLAPPEDWINDOW,
 
             CW_USEDEFAULT, CW_USEDEFAULT, m_Width, m_Height,

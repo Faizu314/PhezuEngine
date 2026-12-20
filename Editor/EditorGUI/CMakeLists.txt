@@ -3,11 +3,34 @@ project(EditorGUI)
 file(GLOB_RECURSE EDITOR_GUI_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp")
 file(GLOB_RECURSE EDITOR_GUI_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/Include/*.hpp")
 
+file(GLOB_RECURSE EDITOR_GUI_VENDOR_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/Vendor/src/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Vendor/src/*.c"
+)
+file(GLOB_RECURSE EDITOR_GUI_VENDOR_HEADERS
+    "${CMAKE_CURRENT_SOURCE_DIR}/Vendor/include/*.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Vendor/include/*.h"
+)
+
+set(EDITOR_GUI_ALL_SOURCES
+    ${EDITOR_GUI_SOURCES}
+    ${EDITOR_GUI_VENDOR_SOURCES}
+)
+
+set(EDITOR_GUI_ALL_HEADERS
+    ${EDITOR_GUI_HEADERS}
+    ${EDITOR_GUI_VENDOR_HEADERS}
+)
+
+source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${EDITOR_GUI_ALL_SOURCES})
+source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${EDITOR_GUI_ALL_HEADERS})
+
 if (PZ_PLATFORM_WINDOWS)
-	add_executable(EditorGUI WIN32 ${EDITOR_GUI_SOURCES} ${EDITOR_GUI_HEADERS})
+	add_executable(EditorGUI WIN32 ${EDITOR_GUI_ALL_SOURCES} ${EDITOR_GUI_ALL_HEADERS})
 endif()
 
 target_include_directories(EditorGUI PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Include)
+target_include_directories(EditorGUI PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Vendor/include)
 target_link_libraries(EditorGUI PRIVATE EditorCore)
 
 add_dependencies(EditorGUI EditorCore)
