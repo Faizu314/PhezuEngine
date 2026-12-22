@@ -25,13 +25,12 @@ namespace Phezu {
 
     struct EngineArgs {
         Paths AllPaths;
-        WindowArgs WindowArgs;
     };
 
     
     class Engine {
     public:
-        void Init(EngineArgs& args);
+        void Init(EngineArgs& args, IPlatform* platform);
         void StartSim();
         void UpdateSim(float deltaTime);
         void StopSim();

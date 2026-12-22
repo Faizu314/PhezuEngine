@@ -55,6 +55,10 @@ namespace Phezu {
 		glBindTexture(GL_TEXTURE_2D, m_Texture);
 	}
 
+	void GLTexture::UpdateRegion(unsigned char* contiguousData, unsigned int x, unsigned int y, unsigned int width, unsigned int height) {
+		glTexSubImage2D(GL_TEXTURE_2D, 0, x, y, width, height, GL_RGBA, GL_UNSIGNED_BYTE, contiguousData);
+	}
+
 	void GLTexture::Resize(unsigned char* data, unsigned int width, unsigned int height) {
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
 

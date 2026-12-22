@@ -12,6 +12,40 @@
 
 namespace Phezu {
 
+	enum class BlendFactor {
+		Zero, One,
+		SrcColor, InvSrcColor, SrcAlpha, InvSrcAlpha,
+		DstColor, InvDstColor, DstAlpha, InvDstAlpha,
+		ConstColor, InvConstColor, ConstAlpha, InvConstAlpha,
+		SrcAlphaSaturate,
+	};
+
+	enum class BlendOperation {
+		Add,
+		Subtract,
+		ReverseSubtract,
+		Min,
+		Max
+	};
+
+	struct BlendEquation {
+		BlendFactor Src = BlendFactor::One;
+		BlendOperation Operation = BlendOperation::Add;
+		BlendFactor Dst = BlendFactor::Zero;
+	};
+
+	struct BlendState {
+		bool Enabled;
+		BlendEquation Color;
+		BlendEquation Alpha;
+	};
+
+	struct PipelineState {
+		BlendState Blend;
+		bool CullFace;
+		bool ScissorTest;
+	};
+
 	typedef GUID ResourceHandle;
 
 	enum class ResourceType {

@@ -16,6 +16,7 @@ namespace Phezu {
 	class GLVertexBuffer : public IVertexBuffer {
 	public:
 		void Init(const void* vertices, size_t bufferSize, BufferType bufferType) override;
+		void Resize(const void* vertices, size_t bufferSize) override;
 		void Bind() override;
 		void Destroy() override;
 	private:

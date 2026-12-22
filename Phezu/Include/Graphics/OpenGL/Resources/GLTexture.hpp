@@ -23,6 +23,7 @@ namespace Phezu {
 		void Destroy() override;
 		ResourceNativePtr GetNativePtr() override;
 	public:
+		void UpdateRegion(unsigned char* contiguousData, unsigned int x, unsigned int y, unsigned int width, unsigned int height) override;
 		void Resize(unsigned char* data, unsigned int width, unsigned int height) override;
 	public:
 		std::vector<unsigned char> GetPixelData() override;

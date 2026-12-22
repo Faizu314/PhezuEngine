@@ -9,6 +9,8 @@ namespace Phezu {
 
 	class OpenGLAPI : public IGraphicsAPI {
 	public:
+		void SetPipelineState(PipelineState state) override;
+	public:
 		void SetViewport(int x, int y, int width, int height) override;
 		void ClearFrame(Color color) override;
 		void SetRenderTarget(IFrameBuffer* fbo) override;
@@ -20,5 +22,12 @@ namespace Phezu {
 		IShader* CreateShader(const std::string& vert, const std::string& frag, const std::unordered_map<VertexSemantic, unsigned int>& vertInput) override;
 		ITexture* CreateTexture(unsigned char* data, unsigned int width, unsigned int height, SamplerDesc settings) override;
 		IFrameBuffer* CreateFrameBuffer() override;
+	private:
+		struct OpenGlBlendParams {
+			GLenum BlendEquation;
+			GLenum SrcF;
+			GLenum DstF;
+		};
+		OpenGlBlendParams GetBlendParams(BlendEquation e);
 	};
 }

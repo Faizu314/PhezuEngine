@@ -13,15 +13,14 @@ namespace Phezu {
     Engine::Engine() : m_HasInited(false), m_IsRunning(false),
         m_FrameCount(0), m_Platform(nullptr) { }
     
-    void Engine::Init(EngineArgs& args) {
+    void Engine::Init(EngineArgs& args, IPlatform* platform) {
         PZ_ASSERT(!m_HasInited, "Trying to init engine twice");
 
         m_AssetsPath = args.AllPaths.AssetsPath;
         m_ScriptCoreDllPath = args.AllPaths.ScriptCoreDllPath;
         m_MonoCoreLibsPath = args.AllPaths.MonoCoreLibsPath;
 
-        m_Platform = CreatePlatform();
-        m_Platform->Init(args.WindowArgs);
+        m_Platform = platform;
 
         m_AssetManager.Init(m_AssetsPath);
         m_ResourceManager.Init(&m_AssetManager, m_Platform->GetGraphicsApi());
@@ -122,8 +121,5 @@ namespace Phezu {
         //m_SceneManager.Shutdown();
         m_Renderer.Destroy();
         m_ResourceManager.Destroy();
-        m_Platform->Destroy();
-
-        delete m_Platform;
     }
 }

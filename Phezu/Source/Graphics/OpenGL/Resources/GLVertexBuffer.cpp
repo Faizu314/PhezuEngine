@@ -17,6 +17,11 @@ namespace Phezu {
 		glBufferData(GL_ARRAY_BUFFER, bufferSize, vertices, usage);
 	}
 
+	void GLVertexBuffer::Resize(const void* vertices, size_t bufferSize) {
+		Bind();
+		glBufferData(GL_ARRAY_BUFFER, bufferSize, vertices, GL_DYNAMIC_DRAW);
+	}
+
 	void GLVertexBuffer::Bind() {
 		glBindBuffer(GL_ARRAY_BUFFER, m_Buffer);
 	}

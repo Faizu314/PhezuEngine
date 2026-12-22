@@ -3,14 +3,15 @@
 
 Phezu::Engine& engine = Phezu::CreateEngine();
 
+Phezu::WindowArgs windowArgs{
+    "PhezuRuntime",
+    800,
+    600,
+    1
+};
+
 Phezu::EngineArgs engineArgs {
-    {},
-    {
-        "PhezuRuntime",
-        800,
-        600,
-        1
-    }
+    {}
 };
 
 #if defined(PZ_PLATFORM_WEB)
@@ -18,13 +19,16 @@ Phezu::EngineArgs engineArgs {
 extern "C"
 {
     void Phezu_Init() {
+        Phezu::IPlatform* platform = Phezu::CreatePlatform();
+        platform->Init(windowArgs);
+
         engineArgs.AllPaths = {
             Phezu::Runtime::GetAssetsPath(),
             "",
             ""
         };
 
-        engine.Init(engineArgs);
+        engine.Init(engineArgs, platform);
     }
 
     void Phezu_StartSim() {
@@ -48,13 +52,16 @@ extern "C"
 #elif defined(PZ_PLATFORM_WINDOWS)
 
 int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nCmdShow) {
+    Phezu::IPlatform* platform = Phezu::CreatePlatform();
+    platform->Init(windowArgs);
+    
     engineArgs.AllPaths = {
         Phezu::Runtime::GetAssetsPath(),
         Phezu::Runtime::GetScriptCoreDllPath(),
         Phezu::Runtime::GetMonoCoreLibsPath()
     };
 
-    engine.Init(engineArgs);
+    engine.Init(engineArgs, platform);
     engine.Run();
 
     return 0;

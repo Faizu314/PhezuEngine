@@ -21,6 +21,8 @@ namespace Phezu {
 
 	class IGraphicsAPI {
 	public:
+		virtual void SetPipelineState(PipelineState state) = 0;
+	public:
 		virtual void SetViewport(int x, int y, int width, int height) = 0;
 		virtual void ClearFrame(Color color) = 0;
 		virtual void SetRenderTarget(IFrameBuffer* fbo) = 0;

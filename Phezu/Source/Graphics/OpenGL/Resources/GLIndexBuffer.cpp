@@ -18,6 +18,12 @@ namespace Phezu {
 		m_IndicesCount = static_cast<unsigned int>(bufferSize / sizeof(unsigned int));
 	}
 
+	void GLIndexBuffer::Resize(const unsigned int* indices, size_t bufferSize) {
+		Bind();
+		glBufferData(GL_ELEMENT_ARRAY_BUFFER, bufferSize, indices, GL_DYNAMIC_DRAW);
+		m_IndicesCount = static_cast<unsigned int>(bufferSize / sizeof(unsigned int));
+	}
+
 	void GLIndexBuffer::Bind() {
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_Buffer);
 	}

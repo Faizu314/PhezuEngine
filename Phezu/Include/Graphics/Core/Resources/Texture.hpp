@@ -18,6 +18,7 @@ namespace Phezu {
 		virtual void Destroy() = 0;
 		virtual ResourceNativePtr GetNativePtr() = 0;
 	public:
+		virtual void UpdateRegion(unsigned char* contiguousData, unsigned int x, unsigned int y, unsigned int width, unsigned int height) = 0;
 		virtual void Resize(unsigned char* data, unsigned int width, unsigned int height) = 0;
 	public:
 		virtual std::vector<unsigned char> GetPixelData() = 0;
