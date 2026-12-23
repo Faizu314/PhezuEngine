@@ -17,6 +17,8 @@ void SetupImGui(void* backend) {
 
     io.BackendPlatformUserData = backend;
     io.BackendPlatformName = "Phezu Platform";
+    // set the has textures flag as true
+    // set the has vertex offset flag as false
 }
 
 void ImGui_ImplOpenGL3_UpdateTexture(ImTextureData* tex)

@@ -14,7 +14,7 @@ namespace Phezu {
 		void SetViewport(int x, int y, int width, int height) override;
 		void ClearFrame(Color color) override;
 		void SetRenderTarget(IFrameBuffer* fbo) override;
-		void RenderTriangles(unsigned int indicesCount) override;
+		void RenderTriangles(unsigned int indicesCount, size_t firstIndex = 0) override;
 	public:
 		IVertexBuffer* CreateVertexBuffer(const void* vertices, size_t bufferSize, BufferType bufferType) override;
 		IIndexBuffer* CreateIndexBuffer(const unsigned int* indices, size_t bufferSize, BufferType bufferType) override;

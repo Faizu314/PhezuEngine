@@ -121,8 +121,8 @@ namespace Phezu {
 		}
 	}
 
-	void OpenGLAPI::RenderTriangles(unsigned int indicesCount) {
-		glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(indicesCount), GL_UNSIGNED_INT, 0);
+	void OpenGLAPI::RenderTriangles(unsigned int indicesCount, size_t firstIndex) {
+		glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(indicesCount), GL_UNSIGNED_INT, (void*)firstIndex);
 	}
 
 	void OpenGLAPI::SetViewport(int x, int y, int width, int height) {
