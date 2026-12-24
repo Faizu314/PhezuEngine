@@ -122,11 +122,20 @@ namespace Phezu {
 	}
 
 	void OpenGLAPI::RenderTriangles(unsigned int indicesCount, size_t firstIndex) {
-		glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(indicesCount), GL_UNSIGNED_INT, (void*)firstIndex);
+		glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(indicesCount), GL_UNSIGNED_INT, (void*)(firstIndex * sizeof(unsigned int)));
 	}
 
 	void OpenGLAPI::SetViewport(int x, int y, int width, int height) {
 		glViewport(
+			static_cast<GLint>(x),
+			static_cast<GLint>(y),
+			static_cast<GLint>(width),
+			static_cast<GLint>(height)
+		);
+	}
+
+	void OpenGLAPI::SetScissorRect(int x, int y, int width, int height) {
+		glScissor(
 			static_cast<GLint>(x),
 			static_cast<GLint>(y),
 			static_cast<GLint>(width),

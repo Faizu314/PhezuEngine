@@ -62,8 +62,9 @@ namespace Phezu {
 	void Mesh::Bind(const IShader* shader) const {
 		PZ_ASSERT(m_Api != nullptr && m_VertexBuffer != nullptr && m_IndexBuffer != nullptr && m_VertexArray != nullptr, "Trying to bind invalid mesh.\n");
 
+		m_VertexBuffer->Bind();
 		m_VertexArray->Bind();
-		m_VertexArray->ApplyLayout(&m_Layout, shader);
+		m_VertexArray->ApplyLayout(m_Layout, shader);
 	}
 
 	unsigned int Mesh::GetIndicesCount() const {

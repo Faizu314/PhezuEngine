@@ -24,6 +24,7 @@ namespace Phezu {
 		virtual void SetPipelineState(PipelineState state) = 0;
 	public:
 		virtual void SetViewport(int x, int y, int width, int height) = 0;
+		virtual void SetScissorRect(int x, int y, int width, int height) = 0;
 		virtual void ClearFrame(Color color) = 0;
 		virtual void SetRenderTarget(IFrameBuffer* fbo) = 0;
 		virtual void RenderTriangles(unsigned int indicesCount, size_t firstIndex = 0) = 0;

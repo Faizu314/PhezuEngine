@@ -34,18 +34,18 @@ namespace Phezu {
 		indexBuffer->Bind();
 	}
 
-	void GLVertexArray::ApplyLayout(const VertexLayout* layout, const IShader* shader) {
-		for (GLuint i = 0; i < layout->GetAttributesCount(); i++)
+	void GLVertexArray::ApplyLayout(const VertexLayout& layout, const IShader* shader) {
+		for (GLuint i = 0; i < layout.GetAttributesCount(); i++)
 			glDisableVertexAttribArray(i);
 
-		GLsizei stride = static_cast<GLsizei>(layout->GetStride());
+		GLsizei stride = static_cast<GLsizei>(layout.GetStride());
 		std::vector<VertexSemantic> requiredSemantics = shader->GetRequiredSemantics();
 
 		for (size_t i = 0; i < requiredSemantics.size(); i++) {
 			VertexSemantic semantic = requiredSemantics[i];
 			GLuint location = static_cast<GLuint>(shader->GetSemanticLocation(semantic));
 
-			if (!layout->HasSemantic(semantic)) {
+			if (!layout.HasSemantic(semantic)) {
 				switch (semantic) {
 					case VertexSemantic::Position:
 					case VertexSemantic::Color:
@@ -68,7 +68,7 @@ namespace Phezu {
 				continue;
 			}
 
-			VertexAttribute attrib = layout->GetAttributeAt(semantic);
+			VertexAttribute attrib = layout.GetAttributeAt(semantic);
 			GLint count = static_cast<GLint>(GetVertexAttributeCount(attrib.AttributeCount));
 
 			switch (attrib.AttributeType) {

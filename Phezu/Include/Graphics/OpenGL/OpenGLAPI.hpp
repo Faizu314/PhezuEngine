@@ -12,6 +12,7 @@ namespace Phezu {
 		void SetPipelineState(PipelineState state) override;
 	public:
 		void SetViewport(int x, int y, int width, int height) override;
+		void SetScissorRect(int x, int y, int width, int height) override;
 		void ClearFrame(Color color) override;
 		void SetRenderTarget(IFrameBuffer* fbo) override;
 		void RenderTriangles(unsigned int indicesCount, size_t firstIndex = 0) override;

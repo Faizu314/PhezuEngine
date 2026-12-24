@@ -18,6 +18,6 @@ namespace Phezu {
 	public:
 		virtual void LinkVertexBuffer(IVertexBuffer* vertexBuffer) = 0;
 		virtual void LinkIndexBuffer(IIndexBuffer* indexBuffer) = 0;
-		virtual void ApplyLayout(const VertexLayout* layout, const IShader* shader) = 0;
+		virtual void ApplyLayout(const VertexLayout& layout, const IShader* shader) = 0;
 	};
 }

@@ -69,6 +69,11 @@ namespace Phezu {
     }
     
     void Renderer::DrawScene(const std::vector<Entity*>& renderableEntities, size_t count, CameraData* camera) {
+        Phezu::BlendEquation color = { Phezu::BlendFactor::SrcAlpha, Phezu::BlendOperation::Add, Phezu::BlendFactor::InvSrcAlpha };
+        Phezu::BlendEquation alpha = { Phezu::BlendFactor::One, Phezu::BlendOperation::Add, Phezu::BlendFactor::InvSrcAlpha };
+
+        m_Ctx.Api->SetPipelineState({ { true, color, alpha }, false, false });
+
         TransformData* cameraTransform = dynamic_cast<TransformData*>(camera->GetEntity()->GetDataComponent(ComponentType::Transform));
 
         m_ViewTransform.SetTranslation(cameraTransform->GetWorldPosition());

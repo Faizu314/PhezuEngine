@@ -23,7 +23,7 @@ namespace Phezu {
 
 	void Buffer::Destroy() {
 		if (m_Ptr != nullptr) {
-			delete m_Ptr;
+			delete[] m_Ptr;
 			m_Ptr = nullptr;
 			m_Size = 0;
 		}

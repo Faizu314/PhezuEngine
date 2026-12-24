@@ -56,6 +56,11 @@ namespace Phezu {
 	}
 
 	void GLTexture::UpdateRegion(unsigned char* contiguousData, unsigned int x, unsigned int y, unsigned int width, unsigned int height) {
+#ifdef PZ_DEBUG
+		GLint bound = 0;
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &bound);
+		PZ_ASSERT(bound == m_Texture, "Updating region on an unbound texture\n");
+#endif
 		glTexSubImage2D(GL_TEXTURE_2D, 0, x, y, width, height, GL_RGBA, GL_UNSIGNED_BYTE, contiguousData);
 	}
 

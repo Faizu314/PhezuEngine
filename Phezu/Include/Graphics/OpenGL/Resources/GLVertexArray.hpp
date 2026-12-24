@@ -21,7 +21,7 @@ namespace Phezu {
 	public:
 		void LinkVertexBuffer(IVertexBuffer* vertexBuffer) override;
 		void LinkIndexBuffer(IIndexBuffer* indexBuffer) override;
-		void ApplyLayout(const VertexLayout* layout, const IShader* shader) override;
+		void ApplyLayout(const VertexLayout& layout, const IShader* shader) override;
 	private:
 		GLuint m_Array = 0;
 	};
