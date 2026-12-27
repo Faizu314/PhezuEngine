@@ -1,6 +1,6 @@
-set ROOT_DIR=%~1
-set CMAKE_MSI_PATH=%~2
-set CMAKE_EXTRACT_DIR=%~3
+set "ROOT_DIR=%~1"
+set "CMAKE_MSI_PATH=%~2"
+set "CMAKE_EXTRACT_DIR=%~3"
 
 :: Extract Cmake .msi
 
@@ -23,7 +23,7 @@ if %ERRORLEVEL% geq 8 (
     exit /b 1
 )
 
-%ROOT_DIR%\Vendor\win32\cmake\bin\cmake.exe --version
+"%ROOT_DIR%\Vendor\win32\cmake\bin\cmake.exe" --version
 if %ERRORLEVEL% neq 0 (
     echo Error: Something went wrong with the installed CMake executable.
     exit /b 1

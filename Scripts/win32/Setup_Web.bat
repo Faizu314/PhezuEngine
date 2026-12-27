@@ -26,19 +26,14 @@ if "%~2"=="--Release" (
 )
 
 call Scripts\win32\Helpers\SetupCmake.bat
+call Scripts\win32\Helpers\SetupEmscriptenBuildSystem.bat
 
-if not exist "Build/Web" (
-    mkdir "Build/Web"
+if exist "%CD%\Vendor\win32\temp" (
+    rmdir /s /q "%CD%\Vendor\win32\temp"
 )
-cd "Build/Web"
+echo Successfully setup the environment for PhezuEngine, proceeding to build and compile...
 
-call "E:\Users\faiza\CLibraries\emsdk\emsdk_env.bat"
-
-set "CONFIG_ARGS=-DCMAKE_BUILD_TYPE=%BUILD_CONFIG%"
-
-call emcmake %CMAKE_COMMAND% ../.. -G Ninja "%CONFIG_ARGS%"
-
-%CMAKE_COMMAND% --build . --config %BUILD_CONFIG%
+call Scripts\win32\Helpers\BuildEngineForWeb.bat
 
 endlocal
 pause
