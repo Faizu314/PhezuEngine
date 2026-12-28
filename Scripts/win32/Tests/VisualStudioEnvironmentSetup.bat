@@ -41,4 +41,28 @@ if "%VS_ENV%"=="--no_vs" (
 )
 
 echo Visual Studio Environment Setup Complete
+
+set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+
+echo ===== Visual Studio state for %VS_ENV% =====
+
+if not exist "%VSWHERE%" (
+	echo vswhere not found
+	exit /b 0
+)
+
+echo --- Installed products:
+"%VSWHERE%" -all -prerelease -products * -property productId
+
+echo --- Versions:
+"%VSWHERE%" -all -prerelease -products * -property installationVersion
+
+echo --- IDE C++ workload, NativeDesktop, found in:
+"%VSWHERE%" -all -prerelease -products * -requires Microsoft.VisualStudio.Workload.NativeDesktop -property installationPath
+
+echo --- Build Tools C++ workload, VCTools, found in:
+"%VSWHERE%" -all -prerelease -products * -requires Microsoft.VisualStudio.Workload.VCTools -property installationPath
+
+echo ============================================
+
 exit /b 0

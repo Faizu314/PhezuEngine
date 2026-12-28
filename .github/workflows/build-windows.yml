@@ -6,23 +6,23 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-windows:
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
       matrix:
         vs_env:
-#          - no_vs
+          - no_vs
           - ide_full
-#          - ide_partial
-#          - bt_full
-#          - bt_partial
+          - ide_partial
+          - bt_full
+          - bt_partial
         cmake_env:
           - system
- #         - internal
- #         - none
+          - internal
+          - none
         mono_env:
- #         - mono
+          - mono
           - no_mono
         build_config:
           - Debug
@@ -35,5 +35,26 @@ jobs:
       - name: Prepare Environment and Run setup script
         shell: cmd
         run: |
-          call Scripts/win32/Tests/TestEnvironmentSetup.bat --${{ matrix.vs_env }} --${{ matrix.cmake_env }} --${{ matrix.mono_env }}
-          call Scripts/win32/Setup_Win.bat --auto --${{ matrix.build_config }}
+          call Scripts/win32/Tests/TestEnvironmentSetup.bat --${{ matrix.vs_env }} --${{ matrix.cmake_env }} --${{ matrix.mono_env }} --Windows --${{ matrix.build_config }}
+
+  build-web:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        cmake_env:
+          - system
+          - internal
+          - none
+        build_config:
+          - Debug
+          - Release
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Environment and Run setup script
+        shell: cmd
+        run: |
+          call Scripts/win32/Tests/TestEnvironmentSetup.bat --no_vs --${{ matrix.cmake_env }} --no_mono --WebGL --${{ matrix.build_config }}

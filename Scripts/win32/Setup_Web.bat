@@ -12,17 +12,17 @@ if %errorlevel% neq 0 (
 echo Running as admin
 cd /d "%~dp0\..\.."
 
-if /i "%~1"=="--auto" (
+if "%~1"=="--Release" (
+    set BUILD_CONFIG=Release
+) else if "%~1"=="--Debug" (
+    set BUILD_CONFIG=Debug
+) else if "%~1"=="" (
+    set BUILD_CONFIG=Release
+)
+if /i "%~2"=="--auto" (
     set AUTO_MODE=1
 ) else (
     set AUTO_MODE=0
-)
-if "%~2"=="--Release" (
-    set BUILD_CONFIG=Release
-) else if "%~2"=="--Debug" (
-    set BUILD_CONFIG=Debug
-) else if "%~2"=="" (
-    set BUILD_CONFIG=Release
 )
 
 call Scripts\win32\Helpers\SetupCmake.bat

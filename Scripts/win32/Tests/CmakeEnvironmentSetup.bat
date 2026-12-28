@@ -25,7 +25,7 @@ if ERRORLEVEL 1 (
     exit 1
 )
 
-if "%CMAKE_ENV%"=="internal" (
+if "%CMAKE_ENV%"=="--internal" (
 
 	echo Installing internal cmake...
 	call Scripts\win32\Helpers\SetupCmake.bat
