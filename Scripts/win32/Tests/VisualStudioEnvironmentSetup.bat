@@ -28,10 +28,20 @@ if "%VS_ENV%"=="--no_vs" (
 
 ) else if "%VS_ENV%"=="--bt_full" (
 
+	echo Installing all required Visual Studio Build Tools...
+	mkdir "%~dp0..\..\..\Vendor\win32\temp"
+	call ..\Helpers\Downloader.bat vs-build-system "https://aka.ms/vs/stable/vs_BuildTools.exe" "%~dp0..\..\..\Vendor\win32\temp\vs_BuildTools.exe"
+	call ..\Helpers\VisualStudioBuildToolsInstaller.bat "%~dp0..\..\..\Vendor\win32\temp\vs_BuildTools.exe"
+
 	echo Uninstalling Visual Studio Enterprise IDE...
 	call VsRemove.bat "Microsoft.VisualStudio.Product.Enterprise"
 
 ) else if "%VS_ENV%"=="--bt_partial" (
+
+	echo Installing all required Visual Studio Build Tools...
+	mkdir "%~dp0..\..\..\Vendor\win32\temp"
+	call ..\Helpers\Downloader.bat vs-build-system "https://aka.ms/vs/stable/vs_BuildTools.exe" "%~dp0..\..\..\Vendor\win32\temp\vs_BuildTools.exe"
+	call ..\Helpers\VisualStudioBuildToolsInstaller.bat "%~dp0..\..\..\Vendor\win32\temp\vs_BuildTools.exe"
 
 	echo Uninstalling Visual Studio Enterprise IDE...
 	call VsRemove.bat "Microsoft.VisualStudio.Product.Enterprise"

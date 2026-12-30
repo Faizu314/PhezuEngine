@@ -7,9 +7,21 @@ set "EMSCRIPTEN_DIR=%CD%\Vendor\win32\emsdk"
 set "OUTPUT_DIR=%CD%\Vendor\win32\temp\emsdk"
 
 if exist "%EMSCRIPTEN_DIR%\.installed" (
+    call "%EMSCRIPTEN_DIR%\emsdk_env.bat"
+    
+    where emcmake >nul 2>&1
+    if !ERRORLEVEL! neq 0 goto :invalid_emscripten_installation
+    where ninja >nul 2>&1
+    if !ERRORLEVEL! neq 0 goto :invalid_emscripten_installation
+
     echo Emscripten already installed
+
     goto :activate_environment
 )
+
+:invalid_emscripten_installation
+echo "Invalid emscripten installation found, deleting it..."
+rmdir /s /q "%EMSCRIPTEN_DIR%"
 
 call Scripts\win32\Helpers\ValidateContinuation.bat "Enter Y to continue with Emscripten installation: "
 

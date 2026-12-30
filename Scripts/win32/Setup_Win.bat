@@ -25,8 +25,8 @@ if /i "%~2"=="--auto" (
     set AUTO_MODE=0
 )
 
-call Scripts\win32\Helpers\SetupCmake.bat
 call Scripts\win32\Helpers\SetupVisualStudioBuildSystem.bat
+call Scripts\win32\Helpers\SetupCmake.bat
 call Scripts\win32\Helpers\SetupMono.bat
 
 if exist "%CD%\Vendor\win32\temp" (
@@ -38,4 +38,4 @@ call Scripts\win32\Helpers\BuildEngineForWin.bat
 
 endlocal
 pause
-exit 0
+exit /b 0

@@ -3,10 +3,8 @@ set CMAKE_ENV=%1
 echo "Setting up CMake Environment: %CMAKE_ENV%"
 
 if "%CMAKE_ENV%"=="--system" (
-
 	echo CMake already installed...
 	exit /b 0
-
 )
 
 echo Hiding CMake installation path...
@@ -26,10 +24,8 @@ if ERRORLEVEL 1 (
 )
 
 if "%CMAKE_ENV%"=="--internal" (
-
 	echo Installing internal cmake...
 	call Scripts\win32\Helpers\SetupCmake.bat
-
 )
 
 echo CMake Environment Setup Complete

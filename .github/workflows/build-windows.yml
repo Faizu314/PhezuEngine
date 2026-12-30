@@ -6,10 +6,11 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-windows:
+  windows-vs:
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
+      fail-fast: false
       matrix:
         vs_env:
           - no_vs
@@ -17,17 +18,6 @@ jobs:
           - ide_partial
           - bt_full
           - bt_partial
-        cmake_env:
-          - system
-          - internal
-          - none
-        mono_env:
-          - mono
-          - no_mono
-        build_config:
-          - Debug
-          - Release
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,20 +25,61 @@ jobs:
       - name: Prepare Environment and Run setup script
         shell: cmd
         run: |
-          call Scripts/win32/Tests/TestEnvironmentSetup.bat --${{ matrix.vs_env }} --${{ matrix.cmake_env }} --${{ matrix.mono_env }} --Windows --${{ matrix.build_config }}
+          call Scripts/win32/Tests/TestEnvironmentSetup.bat --${{ matrix.vs_env }} --system --no_mono
+          call Scripts/win32/Setup_Win.bat --Release --auto
+          call Scripts/win32/Setup_Win.bat --Debug --auto
 
-  build-web:
+  windows-cmake:
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
+      fail-fast: false
       matrix:
         cmake_env:
           - system
           - internal
           - none
-        build_config:
-          - Debug
-          - Release
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Environment and Run setup script
+        shell: cmd
+        run: |
+          call Scripts/win32/Tests/TestEnvironmentSetup.bat --ide_full --${{ matrix.cmake_env }} --no_mono
+          call Scripts/win32/Setup_Win.bat --Release --auto
+          call Scripts/win32/Setup_Win.bat --Debug --auto
+
+  windows-mono:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mono_env:
+          - mono
+          - no_mono
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Environment and Run setup script
+        shell: cmd
+        run: |
+          call Scripts/win32/Tests/TestEnvironmentSetup.bat --ide_full --system --${{ matrix.mono_env }}
+          call Scripts/win32/Setup_Win.bat --Release --auto
+          call Scripts/win32/Setup_Win.bat --Debug --auto
+
+  webgl-cmake:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        cmake_env:
+          - system
+          - internal
+          - none
 
     steps:
       - name: Checkout repository
@@ -57,4 +88,56 @@ jobs:
       - name: Prepare Environment and Run setup script
         shell: cmd
         run: |
-          call Scripts/win32/Tests/TestEnvironmentSetup.bat --no_vs --${{ matrix.cmake_env }} --no_mono --WebGL --${{ matrix.build_config }}
+          call Scripts/win32/Tests/TestEnvironmentSetup.bat --ide_full --${{ matrix.cmake_env }} --no_mono
+          call Scripts/win32/Setup_Web.bat --Release --auto
+          call Scripts/win32/Setup_Web.bat --Debug --auto
+
+  windows-build-interrupt:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { point: download,  wait_for: 'Vendor\win32\temp\cmake\*.msi' }
+          - { point: extract,   wait_for: 'Vendor\win32\temp\cmake\extract\*' }
+          - { point: install,   wait_for: 'Vendor\win32\cmake\*' }
+          - { point: configure, wait_for: 'Build\Win\CMakeFiles\*' }
+          - { point: compile,   wait_for: 'Build\Win\Phezu\*.obj' }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Interrupt setup at ${{ matrix.point }}
+        shell: cmd
+        run: |
+          call Scripts/win32/Tests/TestEnvironmentSetup.bat --ide_full --none --no_mono
+          powershell -NoProfile -ExecutionPolicy Bypass -File Scripts\win32\Tests\InterruptSetup.ps1 "${{ matrix.wait_for }}" "Windows"
+
+      - name: Run setup again
+        shell: cmd
+        run: |
+          call Scripts/win32/Tests/TestEnvironmentSetup.bat --ide_full --none --no_mono
+          call Scripts/win32/Setup_Win.bat --Release --auto
+
+  webgl-build-interrupt:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { point: download,  wait_for: 'Vendor\win32\temp\emsdk\*.zip' }
+          - { point: install,   wait_for: 'Vendor\win32\emsdk\upstream\*' }
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Interrupt setup at ${{ matrix.point }}
+        shell: cmd
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File Scripts\win32\Tests\InterruptSetup.ps1 "${{ matrix.wait_for }}" "Web"
+
+      - name: Prepare Environment and Run setup script
+        shell: cmd
+        run: |
+          call Scripts/win32/Setup_Web.bat --Release --auto

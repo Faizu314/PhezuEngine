@@ -25,6 +25,9 @@ if /i "%~2"=="--auto" (
     set AUTO_MODE=0
 )
 
+set "GENERATOR=Ninja"
+set "CMAKE_MIN_VER=3.10"
+
 call Scripts\win32\Helpers\SetupCmake.bat
 call Scripts\win32\Helpers\SetupEmscriptenBuildSystem.bat
 
@@ -37,4 +40,4 @@ call Scripts\win32\Helpers\BuildEngineForWeb.bat
 
 endlocal
 pause
-exit 0
+exit /b 0

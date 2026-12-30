@@ -2,7 +2,7 @@ set "ROOT_DIR=%~1"
 set "CMAKE_MSI_PATH=%~2"
 set "CMAKE_EXTRACT_DIR=%~3"
 
-:: Extract Cmake .msi
+:: Extract CMake .msi
 
 echo Extracting Cmake msi
 msiexec /a "%CMAKE_MSI_PATH%" TARGETDIR="%CMAKE_EXTRACT_DIR%" /qn
@@ -12,7 +12,7 @@ if %ERRORLEVEL% neq 0 (
     exit /b 1
 )
 
-:: Entire Mono Installation
+:: Entire CMake Installation
 
 echo copying cmake folder
 mkdir "%ROOT_DIR%\Vendor\win32\cmake"
