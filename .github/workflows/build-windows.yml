@@ -3,18 +3,18 @@ name: Build Windows
 on:
   workflow_dispatch:
     inputs:
-    job:
-      description: Which job to run
-      type: choice
-      default: all
-      options:
-        - all
-        - windows-vs
-        - windows-cmake
-        - windows-mono
-        - webgl-cmake
-        - windows-build-interrupt
-        - webgl-build-interrupt
+      job:
+        description: Which job to run
+        type: choice
+        default: all
+        options:
+          - all
+          - windows-vs
+          - windows-cmake
+          - windows-mono
+          - webgl-cmake
+          - windows-build-interrupt
+          - webgl-build-interrupt
 
 jobs:
   windows-vs:
