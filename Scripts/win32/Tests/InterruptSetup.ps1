@@ -21,5 +21,5 @@ while (-not (Get-ChildItem $WaitFor -Recurse -File -ErrorAction SilentlyContinue
 
 if ($p.HasExited) { Write-Host "Setup ended before the interrupt point"; exit 1 }
 taskkill /PID $p.Id /T /F
-if ($LASTEXITCODE -ne 0) { exit 1 }
+if (-not $p.WaitForExit(10000)) { Write-Host "Setup is still running after taskkill"; exit 1 }
 exit 0
