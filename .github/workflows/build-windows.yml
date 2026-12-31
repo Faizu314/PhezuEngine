@@ -1,12 +1,24 @@
 name: Build Windows
 
 on:
-  push:
-    branches: [ "dev" ]
   workflow_dispatch:
+    inputs:
+    job:
+      description: Which job to run
+      type: choice
+      default: all
+      options:
+        - all
+        - windows-vs
+        - windows-cmake
+        - windows-mono
+        - webgl-cmake
+        - windows-build-interrupt
+        - webgl-build-interrupt
 
 jobs:
   windows-vs:
+    if: github.event_name == 'push' || inputs.job == 'all' || inputs.job == 'windows-vs'
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
@@ -30,6 +42,7 @@ jobs:
           call Scripts/win32/Setup_Win.bat --Debug --auto
 
   windows-cmake:
+    if: github.event_name == 'push' || inputs.job == 'all' || inputs.job == 'windows-cmake'
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
@@ -51,6 +64,7 @@ jobs:
           call Scripts/win32/Setup_Win.bat --Debug --auto
 
   windows-mono:
+    if: github.event_name == 'push' || inputs.job == 'all' || inputs.job == 'windows-mono'
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
@@ -71,6 +85,7 @@ jobs:
           call Scripts/win32/Setup_Win.bat --Debug --auto
 
   webgl-cmake:
+    if: github.event_name == 'push' || inputs.job == 'all' || inputs.job == 'webgl-cmake'
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
@@ -93,6 +108,7 @@ jobs:
           call Scripts/win32/Setup_Web.bat --Debug --auto
 
   windows-build-interrupt:
+    if: github.event_name == 'push' || inputs.job == 'all' || inputs.job == 'windows-build-interrupt'
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
@@ -120,6 +136,7 @@ jobs:
           call Scripts/win32/Setup_Win.bat --Release --auto
 
   webgl-build-interrupt:
+    if: github.event_name == 'push' || inputs.job == 'all' || inputs.job == 'webgl-build-interrupt'
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:

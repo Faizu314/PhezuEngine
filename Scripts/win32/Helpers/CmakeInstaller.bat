@@ -2,10 +2,19 @@ set "ROOT_DIR=%~1"
 set "CMAKE_MSI_PATH=%~2"
 set "CMAKE_EXTRACT_DIR=%~3"
 
+:retry
+
 :: Extract CMake .msi
 
 echo Extracting Cmake msi
 msiexec /a "%CMAKE_MSI_PATH%" TARGETDIR="%CMAKE_EXTRACT_DIR%" /qn
+
+:: 1618 => msiexec is busy with another extraction
+if "%ERRORLEVEL%"=="1618" (
+    echo msiexec is busy with another extraction, trying again after 10 seconds...
+    powershell -NoProfile -Command "Start-Sleep -Seconds 10"
+    goto :retry
+)
 
 if %ERRORLEVEL% neq 0 (
     echo Error extracting cmake
