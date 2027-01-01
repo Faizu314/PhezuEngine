@@ -30,8 +30,8 @@ This documentation site consists of 6 major sections.
 - [**Learner Docs**](learner-docs.md)
 <br>This section explains the project and high level design of the engine.<br><br>
 
-- [**Code Docs**](api-docs.md)
-<br>This section explains the source code with references.<br><br>
+- [**API Docs**](api-docs.md)
+<br>This section explains how to script in PhezuEngine.<br><br>
 
 - [**List of Features**](list-of-features.md)
 <br>This is the list of features currently in the engine.<br><br>

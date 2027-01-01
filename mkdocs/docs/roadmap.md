@@ -1,25 +1,26 @@
-# PhezuEngine Roadmap
+# PhezuEngine Roadmap to 1.0 Alpha
 
 Here is a list of planned features. The major features and their breakdowns are listed in order of priority from highest to lowest. Note that all of this is subject to change...
-
-## 2D Physics Engine
-
-A custom 2D physics engine with collision detection and resolution for primitive 2D shapes and polygons.
 
 ## Editor Application
 
 - Backend Features
-    - Prefab/Scene file editing
-    - Script/Shader file editing
-    - Pixel Art Sprite Editor
     - Mesh Editor for 2D custom polygon
+    - Pixel Art Sprite Editor
+    - Script/Shader file editing
+    - Prefab/Scene file editing
 - ImGUI based GUI application
-    - Scene View
-    - Game View
+    - Render ImGUI using engine renderer
     - Inspector Tab
     - Scene Hierarchy Tab
     - Console Tab
     - Project/Directory Tab
+    - Scene View
+    - Game View
+
+## 2D Physics Engine
+
+A custom 2D physics engine with collision detection and resolution for primitive 2D shapes and polygons.
 
 ## 2D Graphics
 
@@ -33,10 +34,10 @@ I am considering to remove Mono as an external dependency and implement a custom
 ## Platform
 
 - Android
-- Linux
+- Linux (Maybe)
 - Mac (Maybe)
 
 ## Rendering
 
-- OpenGL ES Renderer
 - Vulkan (Maybe)
+- DirectX (Maybe)

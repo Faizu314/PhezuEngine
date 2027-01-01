@@ -65,6 +65,11 @@ namespace Phezu {
 	}
 
 	void GLTexture::Resize(unsigned char* data, unsigned int width, unsigned int height) {
+#ifdef PZ_DEBUG
+		GLint bound = 0;
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &bound);
+		PZ_ASSERT(bound == m_Texture, "Resizing an unbound texture\n");
+#endif
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
 
 		m_Size = width * height * sizeof(unsigned char) * 4;

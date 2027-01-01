@@ -8,6 +8,7 @@
 #include "Scene/Components/ScriptComponent.hpp"
 
 #include "Core/Platform.hpp"
+#include "Core/Defs/Assert.hpp"
 
 namespace Phezu {
     
@@ -159,8 +160,7 @@ namespace Phezu {
         // Check if parenting would be cyclic
         Entity* currParent = parent;
         while (currParent != nullptr) {
-            if (currParent == this)
-                return;
+            PZ_ASSERT(currParent != this, "Setting cyclic parents\n");
             
             currParent = currParent->m_Parent;
         }

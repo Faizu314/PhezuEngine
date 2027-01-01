@@ -76,7 +76,7 @@ namespace Phezu {
 
         TransformData* cameraTransform = dynamic_cast<TransformData*>(camera->GetEntity()->GetDataComponent(ComponentType::Transform));
 
-        m_ViewTransform.SetTranslation(cameraTransform->GetWorldPosition());
+        m_ViewTransform.SetTranslation(cameraTransform->GetWorldPosition() * -1.0);
 
         float renderScale = static_cast<float>(m_Ctx.Window->GetRenderScale());
         float aspectRatio = static_cast<float>(m_ScreenWidth) / m_ScreenHeight;
@@ -112,8 +112,7 @@ namespace Phezu {
         MeshData* meshData = dynamic_cast<MeshData*>(entity->GetDataComponent(ComponentType::Mesh));
         RendererData* renderData = dynamic_cast<RendererData*>(entity->GetDataComponent(ComponentType::Renderer));
         
-        if (meshData == nullptr || renderData == nullptr)
-            return;
+        PZ_ASSERT(meshData != nullptr && renderData != nullptr, "Renderer was passed a non renderable entity\n");
 
         Material* material = m_Ctx.Resource->GetMaterial(renderData->GetMaterialHandle());
         const Mesh* mesh = m_Ctx.Resource->GetMesh(meshData->GetMeshHandle());
